@@ -12,12 +12,12 @@ struct DiffResult {
     err_est: f64  = 0.0,
 }
 
-fn diff_diagnostic(rc: i64) -> const u8[:] {
+inline fn diff_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "step size h out of safe range (1e-8, 1.0]";
 }
 
-fn derivative(c0: f64, c1: f64, c2: f64, c3: f64, x: f64, h: f64) -> DiffResult {
+inline fn derivative(c0: f64, c1: f64, c2: f64, c3: f64, x: f64, h: f64) -> DiffResult {
     if h <= 1.0e-8 || h > 1.0 {
         return DiffResult { ok: false, rc: 1, .. };
     }
